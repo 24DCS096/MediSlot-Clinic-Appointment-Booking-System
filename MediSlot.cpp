@@ -1,111 +1,122 @@
 
 #include <iostream>
+#include <vector>
 #include <string>
+#include <limits>
 using namespace std;
 
-class Doctor {
-public:
+struct Appointment {
     int id;
-    string name;
-    string specialization;
-    double fee;
-
-    void display() {
-        cout << "\nDoctor ID: " << id;
-        cout << "\nName: " << name;
-        cout << "\nSpecialization: " << specialization;
-        cout << "\nConsultation Fee: Rs." << fee << endl;
-    }
+    string name, email, phone;
+    string service, date, time, status;
 };
 
-class Appointment {
-public:
-    int appointmentNo;
-    string patientName;
-    string doctorName;
-    string date;
-    string timeSlot;
-    string visitType;
-    string status;
+vector<Appointment> appointments;
+int nextId = 1001;
 
-    void bookAppointment() {
-        cout << "\nEnter Appointment Number: ";
-        cin >> appointmentNo;
+void bookAppointment() {
+    Appointment a;
+    a.id = nextId++;
 
-        cin.ignore();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-        cout << "Enter Patient Name: ";
-        getline(cin, patientName);
+    cout << "\nEnter Client Name: ";
+    getline(cin, a.name);
 
-        cout << "Enter Doctor Name: ";
-        getline(cin, doctorName);
+    cout << "Enter Email: ";
+    getline(cin, a.email);
 
-        cout << "Enter Date (DD/MM/YYYY): ";
-        getline(cin, date);
+    cout << "Enter Phone: ";
+    getline(cin, a.phone);
 
-        cout << "Enter Time Slot: ";
-        getline(cin, timeSlot);
-
-        cout << "Enter Visit Type (in-person/video): ";
-        getline(cin, visitType);
-
-        status = "booked";
-
-        cout << "\nAppointment Booked Successfully!\n";
+    if (a.phone.length() != 10) {
+        cout << "Invalid phone number!\n";
+        return;
     }
 
-    void displayAppointment() {
-        cout << "\n------ APPOINTMENT DETAILS ------";
-        cout << "\nAppointment No: " << appointmentNo;
-        cout << "\nPatient: " << patientName;
-        cout << "\nDoctor: " << doctorName;
-        cout << "\nDate: " << date;
-        cout << "\nTime: " << timeSlot;
-        cout << "\nVisit Type: " << visitType;
-        cout << "\nStatus: " << status << endl;
+    cout << "Enter Service: ";
+    getline(cin, a.service);
+
+    cout << "Enter Date (YYYY-MM-DD): ";
+    getline(cin, a.date);
+
+    cout << "Enter Time: ";
+    getline(cin, a.time);
+
+    for (const auto& x : appointments) {
+        if (x.date == a.date &&
+            x.time == a.time &&
+            x.status == "Confirmed") {
+            cout << "Time slot already booked!\n";
+            return;
+        }
     }
-};
+
+    a.status = "Confirmed";
+    appointments.push_back(a);
+
+    cout << "\nAppointment booked successfully!";
+    cout << "\nBooking ID: " << a.id << endl;
+}
+
+void viewAppointments() {
+    if (appointments.empty()) {
+        cout << "\nNo appointments available.\n";
+        return;
+    }
+
+    for (const auto& a : appointments) {
+        cout << "\nID: " << a.id;
+        cout << "\nName: " << a.name;
+        cout << "\nEmail: " << a.email;
+        cout << "\nPhone: " << a.phone;
+        cout << "\nService: " << a.service;
+        cout << "\nDate: " << a.date;
+        cout << "\nTime: " << a.time;
+        cout << "\nStatus: " << a.status << "\n";
+    }
+}
+
+void cancelAppointment() {
+    int id;
+    cout << "\nEnter Appointment ID: ";
+    cin >> id;
+
+    for (auto& a : appointments) {
+        if (a.id == id && a.status == "Confirmed") {
+            a.status = "Cancelled";
+            cout << "Appointment cancelled!\n";
+            return;
+        }
+    }
+
+    cout << "Appointment not found!\n";
+}
 
 int main() {
-    Doctor d1 = {1, "Dr. Patel", "Cardiology", 500};
-
-    Appointment appointment;
-
     int choice;
 
-    cout << "\n================================";
-    cout << "\n       MEDISLOT CLINIC";
-    cout << "\n   Appointment Booking System";
-    cout << "\n================================";
-
     do {
-        cout << "\n\n1. View Doctor";
-        cout << "\n2. Book Appointment";
-        cout << "\n3. View Appointment";
+        cout << "\n===== MEDISLOT SYSTEM =====";
+        cout << "\n1. Book Appointment";
+        cout << "\n2. View Appointments";
+        cout << "\n3. Cancel Appointment";
         cout << "\n4. Exit";
-
         cout << "\nEnter Choice: ";
-        cin >> choice;
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input!\n";
+            continue;
+        }
 
         switch (choice) {
-        case 1:
-            d1.display();
-            break;
-
-        case 2:
-            appointment.bookAppointment();
-            break;
-
-        case 3:
-            appointment.displayAppointment();
-            break;
-
-        case 4:
-            cout << "\nThank you for using MediSlot!";
-            break;
-
-        default:
-            cout << "\nInvalid Choice!";
+            case 1: bookAppointment(); break;
+            case 2: viewAppointments(); break;
+            case 3: cancelAppointment(); break;
+            case 4: cout << "Thank you for using MediSlot!\n"; break;
+            default: cout << "Invalid choice!\n";
         }
 
     } while (choice != 4);
