@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediSlot - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>✚ MediSlot Admin</h2>
+    <a href="index.html">Logout</a>
+</header>
+
+<section class="content">
+    <h1>Admin Dashboard</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h2>Total Appointments</h2>
+            <h1 id="totalCount">0</h1>
+        </div>
+
+        <div class="card">
+            <h2>Confirmed</h2>
+            <h1 id="confirmedCount">0</h1>
+        </div>
+
+        <div class="card">
+            <h2>Cancelled</h2>
+            <h1 id="cancelledCount">0</h1>
+        </div>
+    </div>
+
+    <h2>All Client Appointments</h2>
+    <div id="adminAppointments"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
