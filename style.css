@@ -1,355 +1,209 @@
 
-/* ==============================
-   MEDISLOT - GLOBAL STYLES
-================================ */
-
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f7fb;
-  color: #263238;
-  line-height: 1.6;
+    background: #f2f7fa;
+    color: #263746;
 }
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button,
-input,
-select {
-  font-family: inherit;
-}
-
-/* ==============================
-   NAVBAR
-================================ */
 
 .navbar {
-  background: #0875c9;
-  color: white;
-  padding: 16px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    background: #103653;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.logo {
-  font-size: 26px;
-  font-weight: bold;
+.navbar h2 {
+    color: #50d4c0;
 }
 
-.nav-links {
-  display: flex;
-  gap: 25px;
-  align-items: center;
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
 }
 
-.nav-links a {
-  color: white;
-  font-weight: 600;
+.navbar a:hover {
+    color: #50d4c0;
 }
 
-.nav-links a:hover {
-  color: #d8efff;
+.hero {
+    background: linear-gradient(120deg, #103653, #147f91);
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
 }
 
-/* ==============================
-   MAIN CONTAINER
-================================ */
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 40px auto;
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
 }
 
-.page-title {
-  font-size: 30px;
-  color: #075da1;
-  margin-bottom: 25px;
+.hero h2 {
+    color: #50d4c0;
+    margin-bottom: 15px;
 }
 
-/* ==============================
-   LOGIN PAGE
-================================ */
-
-.login-container {
-  min-height: 85vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.hero p {
+    margin-bottom: 30px;
 }
-
-.login-card {
-  background: white;
-  width: 100%;
-  max-width: 420px;
-  padding: 35px;
-  border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
-}
-
-.login-card h2 {
-  color: #0875c9;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-/* ==============================
-   FORMS
-================================ */
-
-.form-group {
-  margin-bottom: 18px;
-}
-
-.form-group label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 7px;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccd6df;
-  border-radius: 6px;
-  outline: none;
-  background: white;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #0875c9;
-  box-shadow: 0 0 0 2px rgba(8, 117, 201, 0.1);
-}
-
-/* ==============================
-   BUTTONS
-================================ */
 
 .btn {
-  display: inline-block;
-  padding: 11px 20px;
-  border: none;
-  border-radius: 6px;
-  background: #0875c9;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
+    display: inline-block;
+    background: #19a994;
+    color: white;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 15px;
 }
 
 .btn:hover {
-  background: #055b9e;
+    background: #117c70;
 }
 
-.btn-danger {
-  background: #dc3545;
+.content {
+    padding: 60px 7%;
+    text-align: center;
 }
 
-.btn-danger:hover {
-  background: #b52a37;
+.content h1 {
+    margin-bottom: 25px;
+    color: #103653;
 }
 
-.btn-success {
-  background: #198754;
+.content p {
+    line-height: 1.7;
 }
 
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
 }
 
-.btn-full {
-  width: 100%;
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
 }
 
-/* ==============================
-   APPOINTMENT CARDS
-================================ */
+.card h2 {
+    color: #147f91;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 10px;
+}
+
+.form-section {
+    padding: 50px 15px;
+}
+
+.form-box {
+    background: white;
+    max-width: 500px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #103653;
+    margin-bottom: 25px;
+}
+
+.form-box label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd9df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-box textarea {
+    min-height: 80px;
+}
+
+.form-box button {
+    width: 100%;
+}
+
+.form-box p {
+    margin-top: 15px;
+    text-align: center;
+}
 
 .appointment-card {
-  background: white;
-  padding: 22px;
-  border-radius: 10px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-  border-left: 5px solid #0875c9;
-}
-
-.appointment-card h3 {
-  color: #075da1;
-  margin-bottom: 12px;
+    background: white;
+    margin: 15px auto;
+    padding: 20px;
+    max-width: 700px;
+    border-left: 5px solid #19a994;
+    border-radius: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 
 .appointment-card p {
-  margin: 6px 0;
+    margin: 9px 0;
 }
 
-/* ==============================
-   STATUS BADGES
-================================ */
-
-.status-badge {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 20px;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
+.cancel-btn {
+    background: #d9534f;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-.booked {
-  background: #0875c9;
-}
-
-.checked-in {
-  background: #20a39e;
-}
-
-.in-consultation {
-  background: #fd9d32;
-}
-
-.completed {
-  background: #198754;
-}
-
-.cancelled {
-  background: #777;
-}
-
-/* ==============================
-   VIDEO TAG
-================================ */
-
-.video-tag {
-  display: inline-block;
-  background: #e7e0ff;
-  color: #6241b5;
-  padding: 4px 10px;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-/* ==============================
-   FILTERS
-================================ */
-
-.filter-container {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
-}
-
-.filter-container select {
-  padding: 10px;
-  border: 1px solid #ccd6df;
-  border-radius: 6px;
-  background: white;
-}
-
-/* ==============================
-   FEE DISPLAY
-================================ */
-
-.fee-box {
-  background: #e7f3ff;
-  border: 1px solid #b8ddff;
-  color: #075da1;
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-/* ==============================
-   DOCTOR PANEL
-================================ */
-
-.dashboard-card {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-  margin-bottom: 20px;
-}
-
-/* ==============================
-   LOADING AND ERRORS
-================================ */
-
-.loading {
-  text-align: center;
-  color: #0875c9;
-  font-size: 18px;
-  padding: 30px;
-}
-
-.error {
-  color: #dc3545;
-  background: #ffe8eb;
-  padding: 12px;
-  border-radius: 6px;
-  margin-bottom: 15px;
-}
-
-.success {
-  color: #198754;
-  background: #e4f7eb;
-  padding: 12px;
-  border-radius: 6px;
-  margin-bottom: 15px;
-}
-
-/* ==============================
-   RESPONSIVE DESIGN
-================================ */
-
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .container {
-    width: 94%;
-    margin: 25px auto;
-  }
-
-  .page-title {
-    font-size: 24px;
-  }
-
-  .login-card {
-    margin: 15px;
+footer {
+    background: #103653;
+    color: white;
     padding: 25px;
-  }
+    text-align: center;
+    margin-top: 40px;
+}
 
-  .filter-container {
-    flex-direction: column;
-  }
+@media(max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+    }
 
-  .filter-container select {
-    width: 100%;
-  }
+    .navbar div {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
 }
