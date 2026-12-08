@@ -1,106 +1,46 @@
 
--- =====================================
--- MEDISLOT CLINIC APPOINTMENT SYSTEM
--- SQL DATABASE DEMONSTRATION
--- =====================================
-
 CREATE DATABASE MediSlot;
-
 USE MediSlot;
 
--- 1. USER TABLE
-
-CREATE TABLE Users (
-    userId INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
+CREATE TABLE Clients (
+    client_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
     phone VARCHAR(10) NOT NULL,
-    role ENUM('patient','doctor','admin')
-    DEFAULT 'patient'
+    password_hash VARCHAR(255) NOT NULL
 );
 
--- 2. DOCTOR TABLE
-
-CREATE TABLE Doctors (
-    doctorId INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    specialization VARCHAR(100) NOT NULL,
-    consultationFee DECIMAL(10,2) NOT NULL,
-    isAvailable BOOLEAN DEFAULT TRUE
+CREATE TABLE Services (
+    service_id INT AUTO_INCREMENT PRIMARY KEY,
+    service_name VARCHAR(100) NOT NULL,
+    description VARCHAR(255)
 );
-
--- 3. APPOINTMENT TABLE
 
 CREATE TABLE Appointments (
-    appointmentNo VARCHAR(50) PRIMARY KEY,
-    patientId INT NOT NULL,
-    doctorId INT NOT NULL,
-    appointmentDate DATE NOT NULL,
-    timeSlot VARCHAR(10) NOT NULL,
-    visitType ENUM('in-person','video')
-    DEFAULT 'in-person',
-    fee DECIMAL(10,2) NOT NULL,
-    status ENUM(
-        'booked',
-        'checked-in',
-        'in-consultation',
-        'completed',
-        'cancelled'
-    ) DEFAULT 'booked',
+    appointment_id INT AUTO_INCREMENT PRIMARY KEY,
+    client_id INT NOT NULL,
+    service_id INT NOT NULL,
+    appointment_date DATE NOT NULL,
+    appointment_time TIME NOT NULL,
+    message TEXT,
+    status ENUM('Confirmed', 'Cancelled')
+        DEFAULT 'Confirmed',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-    FOREIGN KEY (patientId)
-    REFERENCES Users(userId),
+    FOREIGN KEY (client_id)
+        REFERENCES Clients(client_id),
 
-    FOREIGN KEY (doctorId)
-    REFERENCES Doctors(doctorId)
+    FOREIGN KEY (service_id)
+        REFERENCES Services(service_id)
 );
 
--- 4. INSERT DOCTORS
-
-INSERT INTO Doctors
-(name, specialization, consultationFee, isAvailable)
+INSERT INTO Services (service_name, description)
 VALUES
-('Dr. Patel', 'Cardiology', 500, TRUE),
-('Dr. Shah', 'Dermatology', 700, TRUE),
-('Dr. Mehta', 'Neurology', 800, FALSE);
+('General Consultation', 'General health checkup'),
+('Heart Checkup', 'Cardiac health consultation'),
+('Dental Care', 'Dental examination'),
+('Eye Checkup', 'Eye examination');
 
--- 5. DISPLAY DOCTORS
-
-SELECT * FROM Doctors;
-
--- 6. DISPLAY APPOINTMENTS
-
+SELECT * FROM Clients;
+SELECT * FROM Services;
 SELECT * FROM Appointments;
-
--- 7. DISPLAY PATIENTS
-
-SELECT * FROM Users
-WHERE role = 'patient';
-
--- 8. UPDATE APPOINTMENT STATUS
-
-UPDATE Appointments
-SET status = 'checked-in'
-WHERE appointmentNo = 'MS1001';
-
--- 9. CANCEL APPOINTMENT
-
-UPDATE Appointments
-SET status = 'cancelled'
-WHERE appointmentNo = 'MS1001';
-
--- 10. DISPLAY APPOINTMENTS WITH DOCTOR DETAILS
-
-SELECT
-    A.appointmentNo,
-    U.name AS patientName,
-    D.name AS doctorName,
-    A.appointmentDate,
-    A.timeSlot,
-    A.visitType,
-    A.fee,
-    A.status
-FROM Appointments A
-JOIN Users U ON A.patientId = U.userId
-JOIN Doctors D ON A.doctorId = D.doctorId;
